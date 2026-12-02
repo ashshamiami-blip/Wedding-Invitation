@@ -217,7 +217,7 @@ return{corn:id=>(CC[id]||CC.top).map(([c,s,m])=>clu(c,s,{R:32,...MX[m]})).join('
 let dvn=0;const dv={toString(){return `<div class="dv"><i></i>${FLORA.sprig(++dvn*7)}<i></i></div>`}};
 const card=(id,x)=>`<section id="${id}" class="rv"><div class="card">${corn(id)}${x}</div></section>`;
 const GN=(function(){let n='';try{const q=new URLSearchParams(location.search).get('to');if(q)n=q;else{const h=decodeURIComponent(location.hash.slice(1));if(h&&!/^(top|mempelai|acara|video|lokasi|doa|one)$/i.test(h))n=h.split(/[-_]+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}}catch(e){}return n.replace(/\s+/g,' ').trim().slice(0,60)})();
-let ed=false,can=false,done=false;try{done=localStorage.getItem('rsvp_done')=='1'}catch(e){}
+let ed=false,can=false,done=false;
 const thanks='<div class="box"><div class="sc" style="font-size:2rem">Terima kasih</div><div class="sm">Konfirmasi kehadiran Anda sudah kami terima.</div></div>';
 const corn=FLORA.corn;
 function defs(){let p='',q='';for(let i=0;i<8;i++){p+=`<ellipse cx="50" cy="24" rx="12" ry="24" transform="rotate(${i*45} 50 50)" fill="url(#g1)" stroke="#f6dd9f" stroke-width=".8"/>`;q+=`<ellipse cx="50" cy="34" rx="7" ry="15" transform="rotate(${i*45+22} 50 50)" fill="url(#g2)"/>`}
@@ -270,7 +270,7 @@ const key=((n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').sl
 const d={nama:n,status:g('r_s'),ucapan:g('r_u'),waktu:{'.sv':'timestamp'}};
 b.disabled=true;
 try{const r=await fetch(FB+'/rsvp/'+key+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
-if(r.ok){done=true;try{localStorage.setItem('rsvp_done','1')}catch(x){}document.querySelector('.rf').outerHTML=thanks;loadRsvp();toast('Terima kasih, konfirmasi terkirim ✓')}
+if(r.ok){const u=document.getElementById('r_u');if(u)u.value='';if(!GN){const nn=document.getElementById('r_n');if(nn)nn.value=''}loadRsvp();toast('Terima kasih, konfirmasi terkirim ✓')}
 else if(r.status===401||r.status===403)toast('Ditolak database (kode '+r.status+'). Mohon hubungi mempelai.');
 else toast('Gagal mengirim (kode '+r.status+'), silakan coba lagi.')}
 catch(x){toast('Tidak ada koneksi, silakan coba lagi.')}
