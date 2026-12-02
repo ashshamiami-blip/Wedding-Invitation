@@ -292,8 +292,7 @@ document.getElementById('r_s').value=b.dataset.st;document.querySelectorAll('[da
 async function loadRsvp(){const el=document.getElementById('rsvpList');if(!el)return;
 try{const r=await fetch(FB+'/rsvp.json');if(!r.ok)throw 0;const d=(await r.json())||{};
 const a=Object.values(d).filter(x=>x&&x.nama).sort((p,q)=>(q.waktu||0)-(p.waktu||0));
-const c={'Hadir':0,'Tidak Hadir':0,'Masih Ragu':0};a.forEach(x=>{if(x.status in c)c[x.status]++});
-el.innerHTML=`<div class="rs">Hadir ${c['Hadir']} · Tidak Hadir ${c['Tidak Hadir']} · Masih Ragu ${c['Masih Ragu']}</div>`+(a.length?a.slice(0,100).map(x=>`<div class="ri"><b>${esc(x.nama)}</b><span class="bd">${esc(x.status)}</span>${x.ucapan?`<div>${esc(x.ucapan)}</div>`:''}</div>`).join(''):'<div class="pn it" style="text-align:center">Belum ada konfirmasi.</div>')}
+el.innerHTML=(a.length?a.slice(0,100).map(x=>`<div class="ri"><b>${esc(x.nama)}</b><span class="bd">${esc(x.status)}</span>${x.ucapan?`<div>${esc(x.ucapan)}</div>`:''}</div>`).join(''):'<div class="pn it" style="text-align:center">Belum ada konfirmasi.</div>')}
 catch(e){el.innerHTML='<div class="pn it" style="text-align:center">Daftar konfirmasi belum dapat ditampilkan.</div>'}}
 setInterval(loadRsvp,60000);
 render();ui();
