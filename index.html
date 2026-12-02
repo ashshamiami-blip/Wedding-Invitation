@@ -221,7 +221,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sio=new IntersectionObserver(es=>es.forEach(e=>{try{(e.isIntersecting&&!RM)?e.target.unpauseAnimations():e.target.pauseAnimations()}catch(x){}}),{rootMargin:'80px'});
 function wind(){document.querySelectorAll('svg.fz').forEach(v=>{try{v.pauseAnimations()}catch(x){}sio.observe(v)})}
 function vsec(){if(!S.v.length&&!ed)return '';const t=S.t;
-return `<div class="hr"></div><div class="cz tg" style="margin:6px 0">${esc(t.vid_j)}</div>`+(S.v.length?S.v.map((v,i)=>`<div class="vd" style="position:relative">${ed?`<button class="btn x mini" data-del="${i}">Hapus</button>`:''}<div class="sm it" data-vt="${i}">${esc(v.title)}</div><video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>`).join(''):'<div class="ph">Video akan tampil di sini — tekan “Upload Video” pada panel</div>')}
+return `<div class="hr"></div><div class="cz tg" style="margin:6px 0">${esc(t.vid_j)}</div>`+(S.v.length?S.v.map((v,i)=>`<div class="vd" style="position:relative">${ed?`<button class="btn x mini" data-del="${i}">Hapus</button>`:''}${ed?`<div class="sm it" data-vt="${i}">${esc(v.title)}</div>`:''}<video controls playsinline preload="metadata" src="${esc(v.url)}"></video></div>`).join(''):'<div class="ph">Video akan tampil di sini — tekan “Upload Video” pada panel</div>')}
 function ui(){let h='';if(can)h+=`<div id="adm"><button class="btn" data-ed>${ed?'Tutup Edit':'✎ Mode Edit'}</button></div>`;
 if(can&&ed)h+=`<div id="pnl"><b style="color:#f6dd9f">Panel Editor</b><div style="font-size:13px;opacity:.8">Upload video, ubah judulnya langsung di halaman, lalu tekan Simpan &amp; Publish.</div>
 <label>Video (maks. 20 MB per file)</label><input type="file" id="fv" accept="video/*" hidden><button class="btn o" data-up>⬆ Upload Video</button>
@@ -306,6 +306,10 @@ document.addEventListener('click',open,true);
 document.addEventListener('touchend',open,true);
 bt.addEventListener('click',()=>au.paused?play():stop());
 au.addEventListener('play',sync);au.addEventListener('pause',sync);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(want)au.play().catch(()=>{})});
+let vplay=false,resume=false;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(want&&!vplay)au.play().catch(()=>{})});
+document.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;vplay=true;if(!au.paused){resume=true;au.pause()}},true);
+const vstop=e=>{if(e.target.tagName!=='VIDEO')return;vplay=false;if(resume){resume=false;play()}};
+document.addEventListener('pause',vstop,true);document.addEventListener('ended',vstop,true);
 })();
 </script></body></html>
